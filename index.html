@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="dennis — Lagos finest restaurant serving fresh local cuisine in a calm, welcoming setting.">
+<title>dennis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: { extend: {
+colors: { emerald: { 50: '#f0fdfa', 100: '#ccfbf1', 600: '#059669', 700: '#047857', 900: '#064e3b' } },
+fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Poppins', 'sans-serif'] }
+} }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; }
+h1, h2, h3, .font-display { font-family: 'Poppins', sans-serif; }
+</style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+<header class="fixed w-full z-40 bg-white/80 backdrop-blur-md border-b border-slate-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-2">
+<span class="text-2xl">🍽️</span>
+<span class="font-display font-bold text-xl tracking-tight text-emerald-700">dennis</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+<a href="#about" class="text-slate-600 hover:text-emerald-600 transition">About</a>
+<a href="#menu" class="text-slate-600 hover:text-emerald-600 transition">Menu</a>
+<a href="#contact" class="text-slate-600 hover:text-emerald-600 transition">Contact</a>
+</nav>
+<a href="#contact" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-full text-sm font-semibold transition shadow-sm">Book a Table</a>
+</div>
+</div>
+</header>
+
+<section class="pt-32 pb-20 lg:pt-40 lg:pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto">
+<h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-slate-900 leading-tight mb-6">Fresh Flavors,<br>Lagos Hospitality</h1>
+<p class="text-lg text-slate-600 mb-10">Modern Nigerian cuisine served in a calm, welcoming space on Victoria Island. Locally sourced, always fresh.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<a href="#menu" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-md transition">View Menu</a>
+<a href="#contact" class="border border-slate-200 hover:border-emerald-600 text-slate-700 hover:text-emerald-600 px-8 py-4 rounded-full text-lg font-semibold transition">Reserve</a>
+</div>
+</div>
+<div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+<div><div class="text-3xl font-bold text-emerald-700">50+</div><div class="text-sm text-slate-500">Signature dishes</div></div>
+<div><div class="text-3xl font-bold text-emerald-700">12</div><div class="text-sm text-slate-500">Years serving Lagos</div></div>
+<div><div class="text-3xl font-bold text-emerald-700">7 days</div><div class="text-sm text-slate-500">Open weekly</div></div>
+</div>
+</div>
+</section>
+
+<section id="menu" class="py-16 bg-emerald-50 border-y border-slate-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mb-3">Our Menu</h2>
+<p class="text-slate-600">Seasonal plates crafted with care.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+<div class="text-emerald-600 font-bold mb-2">₦4,500</div>
+<h3 class="font-semibold text-slate-900 mb-1">Jollof Rice & Grilled Chicken</h3>
+<p class="text-sm text-slate-500">Tomato-infused rice with spiced grilled chicken and plantain.</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+<div class="text-emerald-600 font-bold mb-2">₦3,800</div>
+<h3 class="font-semibold text-slate-900 mb-1">Egusi Soup & Pounded Yam</h3>
+<p class="text-sm text-slate-500">Rich melon-seed stew with meat, fish, and pounded yam.</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+<div class="text-emerald-600 font-bold mb-2">₦2,200</div>
+<h3 class="font-semibold text-slate-900 mb-1">Suya & Pepper Soup</h3>
+<p class="text-sm text-slate-500">Spicy grilled beef skewers with aromatic pepper soup.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
+<div class="order-last lg:order-first">
+<h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mb-6">About dennis</h2>
+<p class="text-slate-600 mb-6 leading-relaxed">Founded in the heart of Lagos, dennis brings together bold Nigerian flavors and contemporary comfort. We source ingredients from local farms and markets to ensure every plate tells a story of freshness and care.</p>
+<p class="text-slate-600 mb-8 leading-relaxed">Whether you're joining us for lunch, dinner, or a weekend brunch, our team is here to make your visit memorable.</p>
+<div class="flex items-center gap-4">
+<span class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold">✓</span>
+<span class="text-sm text-slate-500">100% fresh ingredients</span>
+</div>
+</div>
+<div class="order-first lg:order-last flex justify-center">
+<div class="relative w-full max-w-xs">
+<div class="absolute inset-0 bg-emerald-100 rounded-3xl blur-md"></div>
+<div class="relative rounded-3xl overflow-hidden border border-emerald-200 shadow-lg">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&auto=format&fit=crop&q=60" alt="Restaurant interior" class="w-full h-auto block" data-sd-img="photo_1">
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-16 text-center bg-slate-50 border-y border-slate-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="font-display font-bold text-3xl text-slate-900 mb-2">What our guests say</h2>
+<p class="text-slate-600 mb-12">Loved by Lagos diners.</p>
+<div class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+<p class="text-slate-600 italic mb-6">“The jollof is incredible and the service is warm. Best meal I've had in Lagos this year.”</p>
+<div class="flex items-center gap-3">
+<span class="text-2xl">⭐</span>
+<div>
+<p class="font-semibold text-slate-900 text-sm">Temi Adebayo</p>
+<p class="text-xs text-slate-500">Lagos, Nigeria</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="lg:grid lg:grid-cols-2 lg:gap-12">
+<div>
+<h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mb-6">Visit Us</h2>
+<p class="text-slate-600 mb-8 leading-relaxed">We're located on Victoria Island, Lagos. Walk-ins welcome, but reservations recommended for dinner.</p>
+<div class="space-y-4 text-slate-600">
+<p class="flex items-start gap-3"><span class="mt-1">📍</span><span>12 Adeola Odeku Street, Victoria Island, Lagos</span></p>
+<p class="flex items-center gap-3"><span class="mt-1">📞</span><span>+234 800 000 0000</span></p>
+<p class="flex items-center gap-3"><span class="mt-1">🕒</span><span>Mon–Thu 11am–10pm · Fri–Sun 11am–11pm</span></p>
+</div>
+<div class="mt-8 flex gap-3">
+<a href="#" class="text-emerald-600 hover:text-emerald-700">Instagram</a>
+<a href="#" class="text-emerald-600 hover:text-emerald-700">Twitter</a>
+<a href="#" class="text-emerald-600 hover:text-emerald-700">Facebook</a>
+</div>
+</div>
+<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+<h3 class="font-semibold text-slate-900 mb-6">Reservation</h3>
+<form onsubmit="event.preventDefault(); alert('Thanks! We will confirm your booking shortly.')" class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<input type="text" placeholder="Full name" required class="px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
+<input type="email" placeholder="Email" required class="px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<input type="tel" placeholder="Phone" required class="px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
+<input type="date" required class="px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
+</div>
+<textarea rows="3" placeholder="Special requests" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+<button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-lg font-semibold transition shadow-sm">Request Reservation</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="border-t border-slate-100 bg-slate-50 py-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+<div class="font-display font-bold text-emerald-700 text-lg tracking-tight">dennis</div>
+<p>Lagos, Nigeria. All rights reserved.</p>
+<div class="flex gap-4">
+<a href="#" class="hover:text-emerald-600 transition">Privacy</a>
+<a href="#" class="hover:text-emerald-600 transition">Terms</a>
+</div>
+</div>
+</footer>
+
+
+<section id="sd-forms" class="sd-forms" aria-label="Contact and booking">
+  <style>
+    .sd-forms { max-width: 72rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    .sd-forms .sd-fgrid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .sd-forms .sd-card { border: 1px solid rgba(0,0,0,.1); border-radius: 1rem; padding: 1.5rem; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .sd-forms h2 { margin: 0 0 .25rem; font-size: 1.25rem; line-height: 1.3; }
+    .sd-forms .sd-note { margin: 0 0 1rem; font-size: .9rem; color: #6b7280; }
+    .sd-forms label, .sd-forms input, .sd-forms textarea, .sd-forms button { font: inherit; }
+    .sd-forms input, .sd-forms textarea { display: block; width: 100%; box-sizing: border-box; margin: .5rem 0 .9rem; padding: .65rem .8rem; border: 1px solid #d1d5db; border-radius: .5rem; background: #fff; color: #111827; }
+    .sd-forms textarea { resize: vertical; }
+    .sd-forms button { cursor: pointer; padding: .65rem 1.1rem; border: 0; border-radius: .5rem; background: #7c3aed; color: #fff; font-weight: 600; }
+    .sd-forms .sd-msg { margin-top: .75rem; font-size: .9rem; }
+    .sd-forms .sd-ok { color: #059669; }
+    .sd-forms .sd-err { color: #dc2626; }
+  </style>
+  <div class="sd-fgrid">
+    <div class="sd-card">
+      <h2>Get in touch</h2>
+      <p class="sd-note" data-sd-content="contact_note">We usually reply within a day.</p>
+      <form action="/api/contact" method="post" id="sd-main">
+        <label>Your name
+          <input name="name" required placeholder="Jane Smith">
+        </label>
+        <label>Email (optional)
+          <input name="email" type="email" placeholder="you@email.com">
+        </label>
+        <label>Message
+          <textarea name="message" rows="4" required placeholder="How can we help?"></textarea>
+        </label>
+        <button type="submit">Send message</button>
+        <p class="sd-msg" id="sd-msg-sd-main"></p>
+      </form>
+    </div>
+    <div class="sd-card">
+      <h2>Book a slot</h2>
+      <p class="sd-note" data-sd-content="booking_note">Tell us your preferred date and time.</p>
+      <form action="/api/booking" method="post" id="sd-booking">
+        <label>Your name
+          <input name="name" required placeholder="Jane Smith">
+        </label>
+        <label>Email (optional)
+          <input name="email" type="email" placeholder="you@email.com">
+        </label>
+        <label>Preferred date &amp; time
+          <input name="date" required placeholder="e.g. Tuesday 2–4pm">
+        </label>
+        <label>Notes (optional)
+          <textarea name="notes" rows="2" placeholder="Anything we should know?"></textarea>
+        </label>
+        <button type="submit">Request booking</button>
+        <p class="sd-msg" id="sd-msg-sd-booking"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script id="sd-runtime">
+(function () {
+  function hydrate() {
+    fetch('/api/content', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (map) {
+        if (!map) return;
+        Object.keys(map).forEach(function (key) {
+          var els = document.querySelectorAll('[data-sd-content="' + key + '"]');
+          for (var i = 0; i < els.length; i++) els[i].textContent = map[key];
+          var ims = document.querySelectorAll('[data-sd-img="' + key + '"]');
+          for (var j = 0; j < ims.length; j++) ims[j].setAttribute('src', map[key]);
+        });
+      })
+      .catch(function () {});
+  }
+  function wireForms() {
+    var forms = document.querySelectorAll('form[action*="/api/"]');
+    forms.forEach(function (f) {
+      if (f.__sd) return;
+      f.__sd = true;
+      var hp = document.createElement('input');
+      hp.type = 'hidden'; hp.name = 'website'; hp.value = '';
+      f.appendChild(hp);
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var msg = f.querySelector('.sd-msg') || document.getElementById('sd-msg-' + (f.getAttribute('id') || 'main'));
+        function mark(cls, txt) { if (msg) { msg.textContent = txt; msg.className = 'sd-msg ' + (cls || ''); } }
+        mark('', 'Sending…');
+        fetch(f.getAttribute('action'), { method: 'POST', body: new FormData(f) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j.ok) { mark('sd-ok', j.message || 'Thanks! We will be in touch soon.'); f.reset(); }
+            else mark('sd-err', j.error || 'Something went wrong. Please try again.');
+          })
+          .catch(function () { mark('sd-err', 'Network error — please try again later.'); });
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { hydrate(); wireForms(); });
+  } else { hydrate(); wireForms(); }
+})();
+</script>
+</body>
+</html>
