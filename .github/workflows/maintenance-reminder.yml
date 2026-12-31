@@ -1,0 +1,31 @@
+name: Maintenance Reminder
+on:
+  schedule:
+    - cron: '37 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or refresh the maintenance reminder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+          SITE_NAME: "dennis"
+          INTERVAL_DAYS: "30"
+        run: |
+          repo="$OWNER/$REPO"
+          # Close any older reminder issues on this repo
+          for n in $(gh issue list --repo "$repo" --label "maintenance-reminder" --state open --json number -q '.[].number'); do
+            gh issue close "$n" --repo "$repo" --comment "Superseded by a newer reminder."
+          done
+          gh issue create --repo "$repo" \
+            --title "Maintenance due for ${SITE_NAME}" \
+            --label "maintenance-reminder" \
+            --body "This website is regenerated every ${INTERVAL_DAYS} days. Run **Maintain** from the SiteDrop app (it regenerates, runs the QA tests, and republishes to GitHub Pages), or edit the files here and push."

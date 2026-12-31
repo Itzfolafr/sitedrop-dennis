@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Admin</title>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+<div class="mx-auto max-w-3xl px-6 py-10">
+  <h1 class="text-xl font-semibold">Site admin</h1>
+  <p class="mt-1 text-sm text-zinc-400" id="who"></p>
+  <div id="gate" class="mt-6">
+    <input id="pass" type="password" placeholder="Admin passcode" class="rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm">
+    <button onclick="unlock()" class="ml-2 rounded bg-violet-600 px-3 py-2 text-sm">Unlock</button>
+    <p class="mt-2 text-xs text-red-400" id="gate-err"></p>
+  </div>
+  <div id="panel" class="hidden">
+    <details open class="mt-6 rounded border border-zinc-800 p-4">
+      <summary class="cursor-pointer font-medium">Products — prices &amp; photos</summary>
+      <p class="mt-1 text-xs text-zinc-500">Each product card on your site is editable here (price + photo URL). Changes go live instantly — no regeneration needed. Click <b>+ Add product</b> beneath an existing one to add a product.</p>
+      <div id="product-rows" class="mt-3 space-y-3"></div>
+    </details>
+    <details open class="mt-4 rounded border border-zinc-800 p-4">
+      <summary class="cursor-pointer font-medium">Site text (advanced)</summary>
+      <div id="content-rows" class="mt-3 space-y-2"></div>
+    </details>
+    <details open class="mt-4 rounded border border-zinc-800 p-4">
+      <summary class="cursor-pointer font-medium">Contacts</summary>
+      <ul id="contacts" class="mt-3 space-y-2 text-sm"></ul>
+    </details>
+    <details open class="mt-4 rounded border border-zinc-800 p-4">
+      <summary class="cursor-pointer font-medium">Bookings</summary>
+      <ul id="bookings" class="mt-3 space-y-2 text-sm"></ul>
+    </details>
+  </div>
+</div>
+<script>
+function esc(v) { return (v === null || v === undefined ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+var api = function (path, opts) {
+  opts = opts || {};
+  opts.headers = Object.assign({ 'x-admin-passcode': localStorage.passcode || '' }, opts.headers);
+  return fetch(path, opts).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); });
+};
+function unlock() {
+  var p = document.getElementById('pass').value.trim();
+  if (!p) return;
+  localStorage.passcode = p;
+  load();
+}
+function rowHtml(name, email, body, when) {
+  return '<li class="rounded border border-zinc-800 bg-zinc-900/60 p-3"><div class="font-medium">' + (name || '—') + ' <span class="text-zinc-500">' + (email || '') + '</span></div><div class="mt-1 text-zinc-300">' + body + '</div><div class="mt-1 text-xs text-zinc-500">' + (when || '') + '</div></li>';
+}
+var contentMap = {};
+function lastProductIndex() {
+  var maxN = 0;
+  Object.keys(contentMap).forEach(function (k) { var m = k.match(/^(price|photo)_(d+)$/); if (m) maxN = Math.max(maxN, parseInt(m[2], 10)); });
+  return maxN;
+}
+function productRow(n) {
+  var d = document.createElement('div');
+  d.className = 'flex flex-col gap-1 rounded border border-zinc-800 bg-zinc-900/60 p-3';
+  d.innerHTML = '<div class="text-xs text-zinc-400">Product ' + n + '</div>' +
+    '<input class="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-sm" data-key="price_' + n + '" value="' + esc(contentMap['price_' + n]) + '" placeholder="Price, e.g. $14.99">' +
+    '<input class="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-sm" data-key="photo_' + n + '" value="' + esc(contentMap['photo_' + n]) + '" placeholder="Photo URL">' +
+    '<button class="self-start rounded bg-zinc-800 px-2 py-1 text-xs hover:bg-zinc-700">Save</button>';
+  var save = function () {
+    Promise.all(Array.prototype.map.call(d.querySelectorAll('input'), function (el) {
+      return api('/api/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: el.getAttribute('data-key'), value: el.value }) });
+    })).then(load);
+  };
+  d.querySelector('button').onclick = save;
+  Array.prototype.forEach.call(d.querySelectorAll('input'), function (el) { el.onkeydown = function (e) { if (e.key === 'Enter') save(); }; });
+  return d;
+}
+function renderProducts() {
+  var row = document.getElementById('product-rows'); row.innerHTML = '';
+  var n = lastProductIndex();
+  if (!n) {
+    row.innerHTML = '<li class="text-xs text-zinc-500">No product cards detected on this site yet. Generate a site that lists products/menu items, then re-publish once, and they appear here.</li>';
+    return;
+  }
+  for (var i = 1; i <= n; i++) row.appendChild(productRow(i));
+  var add = document.createElement('button');
+  add.textContent = '+ Add product';
+  add.className = 'mt-3 rounded bg-zinc-800 px-3 py-1.5 text-sm hover:bg-zinc-700';
+  add.onclick = function () { row.appendChild(productRow(lastProductIndex() + 1)); };
+  row.appendChild(add);
+}
+function renderContent() {
+  var c = document.getElementById('content-rows'); c.innerHTML = '';
+  (thisContent || []).filter(function (item) { return !/^(price|photo)_d+$/.test(item.key); }).forEach(function (item) {
+    var d = document.createElement('div');
+    d.className = 'flex flex-col gap-1 rounded border border-zinc-800 bg-zinc-900/60 p-3';
+    d.innerHTML = '<label class="text-xs text-zinc-400">' + item.key + '</label><input class="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-sm" value="' + esc(item.value) + '"><button class="self-start rounded bg-zinc-800 px-2 py-1 text-xs">Save</button>';
+    d.querySelector('button').onclick = function () {
+      api('/api/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: item.key, value: d.querySelector('input').value }) })
+        .then(function () { load(); });
+    };
+    d.querySelector('input').onkeydown = function (e) { if (e.key === 'Enter') d.querySelector('button').click(); };
+    c.appendChild(d);
+  });
+  if (!(thisContent || []).length) c.innerHTML = '<li class="text-xs text-zinc-500">No editable text yet.</li>';
+}
+var thisContent = [];
+function load() {
+  api('/api/admin').then(function (r) {
+    if (r.status === 401) { document.getElementById('gate-err').textContent = 'Wrong passcode.'; return; }
+    if (!r.body.ok) { document.getElementById('gate-err').textContent = r.body.error || 'Error'; return; }
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('panel').classList.remove('hidden');
+    document.getElementById('who').textContent = 'Passcode protected · edits go live instantly (no regeneration needed).';
+    thisContent = r.body.content || [];
+    contentMap = {};
+    thisContent.forEach(function (it) { contentMap[it.key] = it.value; });
+    renderProducts();
+    renderContent();
+    var co = document.getElementById('contacts'); co.innerHTML = '';
+    (r.body.contacts || []).forEach(function (x) { co.innerHTML += rowHtml(x.name, x.email, x.message, x.created_at); });
+    if (!r.body.contacts || !r.body.contacts.length) co.innerHTML = '<li class="text-xs text-zinc-500">No contact messages yet.</li>';
+    var bo = document.getElementById('bookings'); bo.innerHTML = '';
+    (r.body.bookings || []).forEach(function (x) { bo.innerHTML += rowHtml(x.name, x.email, x.date + (x.notes ? ' — ' + x.notes : ''), x.created_at); });
+    if (!r.body.bookings || !r.body.bookings.length) bo.innerHTML = '<li class="text-xs text-zinc-500">No booking requests yet.</li>';
+  });
+}
+load();
+</script>
+</body></html>
