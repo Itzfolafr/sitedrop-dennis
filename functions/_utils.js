@@ -1,3 +1,11 @@
+async function getPasscode(env) {
+  try {
+    var row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind('passcode').first();
+    if (row && row.value) return row.value;
+  } catch (e) {}
+  return env.ADMIN_PASSCODE || '';
+}
+
 function json(data, status) { return new Response(JSON.stringify(data), { status: status || 200, headers: { 'Content-Type': 'application/json' } }); }
 async function notify(env, kind, data) {
   var key = env.RESEND_API_KEY, from = env.RESEND_FROM;
@@ -15,4 +23,4 @@ async function notify(env, kind, data) {
     body: JSON.stringify({ from: from, to: to, subject: subject, text: text })
   });
 }
-export { json, notify };
+export { json, notify, getPasscode };
